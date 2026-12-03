@@ -1,0 +1,43 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+class Solution {
+    public List<List<Integer>> permuteUnique(int[] nums) {
+        List<List<Integer>> result = new ArrayList<>();
+        // Sort to group duplicates together
+        Arrays.sort(nums);
+        backtrack(result, new ArrayList<>(), nums, new boolean[nums.length]);
+        return result;
+    }
+    
+    private void backtrack(List<List<Integer>> result, List<Integer> tempList, int[] nums, boolean[] visited) {
+        // Base case: if the permutation length matches nums length, we have a unique full permutation
+        if (tempList.size() == nums.length) {
+            result.add(new ArrayList<>(tempList));
+            return;
+        }
+        
+        for (int i = 0; i < nums.length; i++) {
+            // If already visited, skip
+            if (visited[i]) continue;
+            
+            // If this element is a duplicate of the previous one and the previous one 
+            // has not been used in this branch yet, skip to avoid duplicate permutations.
+            if (i > 0 && nums[i] == nums[i - 1] && !visited[i - 1]) {
+                continue;
+            }
+            
+            // Choose
+            visited[i] = true;
+            tempList.add(nums[i]);
+            
+            // Explore
+            backtrack(result, tempList, nums, visited);
+            
+            // Un-choose (Backtrack)
+            visited[i] = false;
+            tempList.remove(tempList.size() - 1);
+        }
+    }
+}
