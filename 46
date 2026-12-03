@@ -1,0 +1,30 @@
+import java.util.ArrayList;
+import java.util.List;
+
+class Solution {
+    public List<List<Integer>> permute(int[] nums) {
+        List<List<Integer>> result = new ArrayList<>();
+        backtrack(result, new ArrayList<>(), nums);
+        return result;
+    }
+    
+    private void backtrack(List<List<Integer>> result, List<Integer> curr, int[] nums) {
+        // If the current permutation matches the size of nums, we found a complete permutation
+        if (curr.size() == nums.length) {
+            result.add(new ArrayList<>(curr));
+            return;
+        }
+        
+        for (int i = 0; i < nums.length; i++) {
+            // Skip elements that are already part of the current permutation
+            if (curr.contains(nums[i])) continue;
+            
+            // Choose
+            curr.add(nums[i]);
+            // Explore
+            backtrack(result, curr, nums);
+            // Un-choose (Backtrack)
+            curr.remove(curr.size() - 1);
+        }
+    }
+}
