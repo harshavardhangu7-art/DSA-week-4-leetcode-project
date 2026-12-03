@@ -1,0 +1,40 @@
+import java.util.ArrayList;
+import java.util.List;
+
+class Solution {
+    public List<List<String>> partition(String s) {
+        List<List<String>> result = new ArrayList<>();
+        backtrack(result, new ArrayList<>(), s, 0);
+        return result;
+    }
+    
+    private void backtrack(List<List<String>> result, List<String> tempList, String s, int start) {
+        // Base case: if we've reached the end of the string, save the current partition
+        if (start == s.length()) {
+            result.add(new ArrayList<>(tempList));
+            return;
+        }
+        
+        for (int i = start; i < s.length(); i++) {
+            // Check if the current substring is a palindrome
+            if (isPalindrome(s, start, i)) {
+                // Choose
+                tempList.add(s.substring(start, i + 1));
+                // Explore the remaining string
+                backtrack(result, tempList, s, i + 1);
+                // Un-choose (Backtrack)
+                tempList.remove(tempList.size() - 1);
+            }
+        }
+    }
+    
+    // Helper method to check if a substring is a palindrome
+    private boolean isPalindrome(String s, int left, int right) {
+        while (left < right) {
+            if (s.charAt(left++) != s.charAt(right--)) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
